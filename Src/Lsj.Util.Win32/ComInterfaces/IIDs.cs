@@ -238,6 +238,11 @@ namespace Lsj.Util.Win32.ComInterfaces
         public static readonly IID IID_ID3D11VideoDevice = "10EC4D5B-975A-4689-B9E4-D0AAC30FE333";
 
         /// <summary>
+        /// IID_ID3D11VideoProcessorEnumerator
+        /// </summary>
+        public static readonly IID IID_ID3D11VideoProcessorEnumerator = "31627037-53AB-4200-9061-05FAA9AB45F9";
+
+        /// <summary>
         /// IID_ID3D12CommandAllocator
         /// </summary>
         public static readonly IID IID_ID3D12CommandAllocator = "6102dee4-af59-4b09-b999-b44d73f09b24";
