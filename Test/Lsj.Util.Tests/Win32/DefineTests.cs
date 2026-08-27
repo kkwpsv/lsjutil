@@ -105,6 +105,7 @@ namespace Lsj.Util.Tests.Win32
             "SetSecurityInfo",
             "SetupDiGetDeviceRegistryProperty",
             "SHGetDataFromIDList",
+            "SHPathPrepareForWrite",
             "StgOpenStorage",
             "WriteClassStg",
         };
@@ -119,7 +120,7 @@ namespace Lsj.Util.Tests.Win32
                 (x.Key.DllName == "kernel32" && x.Value.Version <= WindowsVersion.Windows7 && x.Value.BuildNumber <= BuildNumbers.Windows7) ||
                 (x.Key.DllName == "advapi32" && x.Value.Version <= WindowsVersion.Windows2000) ||
                 (x.Key.DllName == "gdi32" && x.Value.Version <= WindowsVersion.Windows7) ||
-                (x.Key.DllName == "shell32" && x.Value.Version <= WindowsVersion.WindowsNT40))
+                (x.Key.DllName == "shell32" && x.Value.Version <= WindowsVersion.Windows2000))
                 .Where(x => !x.Key.Api.EndsWith("A") && !_skipApiList.Contains(x.Key) && !_notImplemntApiList.Contains(x.Key.Api))
                 .Select(x => x.Key).ToHashSet();
             var methods = typeof(Lsj.Util.Win32.Kernel32).Assembly.GetTypes().SelectMany(t => t.GetMethods()).Where(m => m.IsStatic && m.GetCustomAttribute<DllImportAttribute>() != null);

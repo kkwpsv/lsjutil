@@ -546,6 +546,16 @@ namespace Lsj.Util.Tests.Win32
             ("UTUnRegister", "kernel32"),                                       // undocument
             ("ValidateLCType", "kernel32"),                                     // undocument
             ("ValidateLocale", "kernel32"),                                     // undocument
+            ("Control_RunDLLAsUserW", "shell32"),                               // undocument
+            ("DllCanUnloadNow", "shell32"),                                     // undocument
+            ("DllGetVersion", "shell32"),                                       // undocument
+            ("DllInstall", "shell32"),                                          // undocument
+            ("DllRegisterServer", "shell32"),                                   // undocument
+            ("DllUnregisterServer", "shell32"),                                 // undocument
+            ("SHChangeNotifySuspendResume", "shell32"),                         // undocument
+            ("SHCreateProcessAsUserW", "shell32"),                              // not implemented under Windows XP or later systems.
+            ("ShellExec_RunDLL", "shell32"),                                    // undocument
+            ("ShellExec_RunDLLW", "shell32"),                                   // undocument
             ("AlignRects", "user32"),                                           // undocument
             ("CliImmSetHotKey", "user32"),                                      // undocument
             ("CtxInitUser32", "user32"),                                        // undocument

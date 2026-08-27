@@ -2832,6 +2832,160 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Empties the Recycle Bin on the specified drive.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shemptyrecyclebinw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="hwnd">
+        /// A handle to the parent window of any dialog boxes that might be displayed during the operation.
+        /// This parameter can be <see cref="NULL"/>.
+        /// </param>
+        /// <param name="pszRootPath">
+        /// The address of a null-terminated string of maximum length <see cref="MAX_PATH"/>
+        /// that contains the path of the root drive on which the Recycle Bin is located.
+        /// This parameter can contain the address of a string formatted with the drive, folder, and subfolder names, for example c:\windows\system.
+        /// It can also contain an empty string or <see cref="NULL"/>.
+        /// If this value is an empty string or <see cref="NULL"/>, all Recycle Bins on all drives will be emptied.
+        /// </param>
+        /// <param name="dwFlags">
+        /// <para>
+        /// One or more of the following values.
+        /// </para>
+        /// <para>
+        /// <see cref="SHERB_NOCONFIRMATION"/>
+        /// </para>
+        /// <para>
+        /// No dialog box confirming the deletion of the objects will be displayed.
+        /// </para>
+        /// <para>
+        /// <see cref="SHERB_NOPROGRESSUI"/>
+        /// </para>
+        /// <para>
+        /// No dialog box indicating the progress will be displayed.
+        /// </para>
+        /// <para>
+        /// <see cref="SHERB_NOSOUND"/>
+        /// </para>
+        /// <para>
+        /// No sound will be played when the operation is complete.
+        /// </para>
+        /// </param>
+        /// <returns>
+        /// If this function succeeds, it returns <see cref="S_OK"/>.
+        /// Otherwise, it returns an <see cref="HRESULT"/> error code.
+        /// </returns>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHEmptyRecycleBinW", ExactSpelling = true, SetLastError = true)]
+        public static extern HRESULT SHEmptyRecycleBin([In] HWND hwnd, [In] LPCWSTR pszRootPath, [In] DWORD dwFlags);
+
+        /// <summary>
+        /// <para>
+        /// Creates an array of handles to icons extracted from a specified file.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/shell/shextracticonsw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pszFileName">
+        /// A pointer to the file name from which to extract the icons.
+        /// </param>
+        /// <param name="nIconIndex">
+        /// The index of the first icon to extract from the resource named in <paramref name="pszFileName"/>.
+        /// </param>
+        /// <param name="cxIcon">
+        /// The desired width of the icon.
+        /// See Remarks.
+        /// </param>
+        /// <param name="cyIcon">
+        /// The desired height of the icon.
+        /// See Remarks.
+        /// </param>
+        /// <param name="phIcon">
+        /// When this function returns, contains a pointer to the array of icon handles.
+        /// </param>
+        /// <param name="pIconId">
+        /// When this function returns, contains a pointer to the resource identifier of the extracted icon that best fits the current display device.
+        /// If there is no identifier available for this format, it contains 0xFFFFFFFF.
+        /// If no identifier can be obtained for any other reason, returns zero.
+        /// </param>
+        /// <param name="nIcons">
+        /// The number of icons to extract from the resource named in <see cref="pszFileName"/>.
+        /// This parameter is valid only when the resource is a .exe or .dll file.
+        /// </param>
+        /// <param name="flags">
+        /// The flags that control this function.
+        /// For possible values, see the <c>fuLoad</c> parameter of the <see cref="LoadImage"/> function.
+        /// </param>
+        /// <returns>
+        /// A nonzero value if successful; otherwise, zero.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// <see cref="SHExtractIcons"/> extracts from the following file types.
+        /// </para>
+        /// <para>
+        /// <list type="bullet">
+        /// <item>
+        /// <description>
+        /// Executable (.exe)
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// DLL (.dll)
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// Icon (.ico)
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// Cursor (.cur)
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// Animated cursor (.ani)
+        /// </description>
+        /// </item>
+        /// <item>
+        /// <description>
+        /// Bitmap (.bmp)
+        /// </description>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// <para>
+        /// Extractions from Windows 3.x 16-bit executable files (.exe or .dll) are also supported.
+        /// </para>
+        /// <para>
+        /// The <paramref name="cxIcon"/> and <paramref name="cyIcon"/> parameters specify the size of the icons to extract.
+        /// Two sizes can be extracted through each parameter by splitting the value between its LOWORD and HIWORD.
+        /// Put the first desired size in the LOWORD of the parameter and the second size in the HIWORD.
+        /// For example, <c>MAKELONG(24, 48)</c> for both <paramref name="cxIcon"/> and <paramref name="cyIcon"/> extracts both 24 and 48 sized icons.
+        /// </para>
+        /// <para>
+        /// The calling process is responsible for destroying all icons extracted through this function by calling the <see cref="DestroyIcon"/> function.
+        /// </para>
+        /// <para>
+        /// <see cref="SHExtractIcons"/> is not exported by name or declared in a public header file.
+        /// To use it, you must declare a matching prototype and use <see cref="GetProcAddress"/>
+        /// to request a function pointer from Shell32.dll that can be used to call this function.
+        /// </para>
+        /// </remarks>
+        [Obsolete("This function is available through Windows XP Service Pack 2 (SP2). " +
+            "It might be altered or unavailable in subsequent versions. Use SHDefExtractIcon function instead.")]
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHExtractIconsW", ExactSpelling = true)]
+        public static extern UINT SHExtractIcons([In] LPCWSTR pszFileName, [In] int nIconIndex, [In] int cxIcon, [In] int cyIcon,
+            [Out] out HICON phIcon, [Out] out UINT pIconId, [In] UINT nIcons, [In] UINT flags);
+
+        /// <summary>
+        /// <para>
         /// Sends a message to the taskbar's status area.
         /// </para>
         /// <para>
@@ -3724,6 +3878,101 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Retrieves disk space information for a disk volume.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/previous-versions/bb762176(v=vs.85)"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pszDirectoryName">
+        /// <para>
+        /// A null-terminated string that specifies the volume for which size information is retrieved.
+        /// This can be a drive letter, UNC name, or the path of a folder.
+        /// You cannot use <see cref="NULL"/> to represent the current drive.
+        /// </para>
+        /// <para>
+        /// When using Shell32.dll versions previous to version 5.0, this must be an ANSI string. Unicode is not supported in those versions.
+        /// </para>
+        /// </param>
+        /// <param name="pulFreeBytesAvailableToCaller">
+        /// The address of a <see cref="ULARGE_INTEGER"/> value that receives the number of bytes on the volume available to the calling application.
+        /// If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume.
+        /// /param>
+        /// <param name="pulTotalNumberOfBytes">
+        /// The address of a <see cref="ULARGE_INTEGER"/> value that receives the total size of the volume, in bytes.
+        /// </param>
+        /// <param name="pulTotalNumberOfFreeBytes">
+        /// The address of a <see cref="ULARGE_INTEGER"/> value that receives the number of bytes of free space on the volume.
+        /// </param>
+        /// <returns>
+        /// Returns <see cref="TRUE"/> if successful, <see cref="FALSE"/> otherwise.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// In Shell32.dll version 5.0 and later, <see cref="SHGetDiskFreeSpace"/> does not have its own implementation and is defined in Shellapi.h as shown here.
+        /// </para>
+        /// <code>
+        /// #define SHGetDiskFreeSpace SHGetDiskFreeSpaceEx
+        /// </code>
+        /// <para>
+        /// When you call <see cref="SHGetDiskFreeSpace"/>, you are actually calling <see cref="SHGetDiskFreeSpaceEx"/>.
+        /// </para>
+        /// <para>
+        /// This function calls the <see cref="GetDiskFreeSpaceEx"/> function if it is available on the operating system.
+        /// If <see cref="GetDiskFreeSpaceEx"/> is not available,
+        /// it is emulated by calling the <see cref="GetDiskFreeSpace"/> function and manipulating the return values.
+        /// For additional information, see the documentation for <see cref="GetDiskFreeSpaceEx"/>.
+        /// </para>
+        /// </remarks>
+        public static BOOL SHGetDiskFreeSpace([In] LPCWSTR pszDirectoryName, [Out] out ULARGE_INTEGER pulFreeBytesAvailableToCaller,
+           [Out] out ULARGE_INTEGER pulTotalNumberOfBytes, [Out] out ULARGE_INTEGER pulTotalNumberOfFreeBytes) =>
+            SHGetDiskFreeSpaceEx(pszDirectoryName, out pulFreeBytesAvailableToCaller, out pulTotalNumberOfBytes, out pulTotalNumberOfFreeBytes);
+
+        /// <summary>
+        /// <para>
+        /// Retrieves disk space information for a disk volume.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shgetdiskfreespaceexw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pszDirectoryName">
+        /// A null-terminated string that specifies the volume for which size information is retrieved.
+        /// This can be a drive letter, UNC name, or the path of a folder.
+        /// You cannot use <see cref="NULL"/> to represent the current drive.
+        /// </param>
+        /// <param name="pulFreeBytesAvailableToCaller">
+        /// Pointer to a value that receives the number of bytes on the volume available to the calling application.
+        /// If the operating system implements per-user quotas, this value may be less than the total number of free bytes on the volume.
+        /// </param>
+        /// <param name="pulTotalNumberOfBytes">
+        /// Pointer to a value that receives the total size of the volume, in bytes.
+        /// </param>
+        /// <param name="pulTotalNumberOfFreeBytes">
+        /// Pointer to a value that receives the number of bytes of free space on the volume.
+        /// </param>
+        /// <returns>
+        /// Returns <see cref="TRUE"/> if successful, <see cref="FALSE"/> otherwise.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// The similarly named function <see cref="SHGetDiskFreeSpace"/> is merely an alias for <see cref="SHGetDiskFreeSpaceEx"/>.
+        /// When you call <see cref="SHGetDiskFreeSpace"/> you actually call this function.
+        /// </para>
+        /// <para>
+        /// This function calls the <see cref="GetDiskFreeSpaceEx"/> function if it is available on the operating system.
+        /// If <see cref="GetDiskFreeSpaceEx"/> is not available,
+        /// it is emulated by calling the <see cref="GetDiskFreeSpace"/> function and manipulating the return values.
+        /// For additional information, see the documentation for <see cref="GetDiskFreeSpaceEx"/>.
+        /// </para>
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHGetDiskFreeSpaceExW", ExactSpelling = true)]
+        public static extern BOOL SHGetDiskFreeSpaceEx([In] LPCWSTR pszDirectoryName, [Out] out ULARGE_INTEGER pulFreeBytesAvailableToCaller,
+            [Out] out ULARGE_INTEGER pulTotalNumberOfBytes, [Out] out ULARGE_INTEGER pulTotalNumberOfFreeBytes);
+
+        /// <summary>
+        /// <para>
         /// Retrieves information about an object in the file system, such as a file, folder, directory, or drive root.
         /// </para>
         /// <para>
@@ -4225,6 +4474,79 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Returns the index of the overlay icon in the system image list.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgeticonoverlayindexw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pszIconPath">
+        /// A pointer to a null-terminated string of maximum length <see cref="MAX_PATH"/>
+        /// that contains the fully qualified path of the file that contains the icon.
+        /// </param>
+        /// <param name="iIconIndex">
+        /// <para>
+        /// The icon's index in the file pointed to by <paramref name="pszIconPath"/>.
+        /// To request a standard overlay icon, set <paramref name="pszIconPath"/> to <see cref="NULL"/>,
+        /// and <paramref name="iIconIndex"/> to one of the following:
+        /// </para>
+        /// <para>
+        /// <see cref="IDO_SHGIOI_SHARE"/> (0x0FFFFFFF)
+        /// </para>
+        /// <para>
+        /// The overlay icon that indicates a shared folder.
+        /// </para>
+        /// <para>
+        /// <see cref="IDO_SHGIOI_LINK"/> (0x0FFFFFFE)
+        /// </para>
+        /// <para>
+        /// The overlay icon that indicates a linked folder or file.
+        /// </para>
+        /// <para>
+        /// <see cref="IDO_SHGIOI_SLOWFILE"/> (0x0FFFFFFD)
+        /// </para>
+        /// <para>
+        /// The overlay icon that indicates a slow file.
+        /// </para>
+        /// <para>
+        /// <see cref="IDO_SHGIOI_DEFAULT"/> (0x0FFFFFFC)
+        /// </para>
+        /// <para>
+        /// Windows 7 and later.
+        /// The overlay icon that indicates that the item is the default in a set.
+        /// One example is the default printer.
+        /// </para>
+        /// </param>
+        /// <returns>
+        /// Returns the index of the overlay icon in the system image list if successful, or -1 otherwise.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// Icon overlays are part of the system image list.
+        /// They have two identifiers.
+        /// The first is a one-based overlay index that identifies the overlay relative to other overlays in the image list.
+        /// The other is an image index that identifies the actual image.
+        /// These two indexes are equivalent to the values that you assign to the <c>iOverlay</c> and <c>iImage</c> parameters,
+        /// respectively, when you add an icon overlay to a private image list with <see cref="ImageList_SetOverlayImage"/>.
+        /// <see cref="SHGetIconOverlayIndex"/> returns the overlay index.
+        /// To convert an overlay index to its equivalent image index, call <see cref="INDEXTOOVERLAYMASK"/>.
+        /// </para>
+        /// <para>
+        /// Note
+        /// </para>
+        /// <para>
+        /// After the image has been loaded into the system image list during initialization, it cannot be changed.
+        /// The file name and index specified by <paramref name="pszIconPath"/> and <paramref name="iIconIndex"/>
+        /// are used only to identify the icon overlay.
+        /// <see cref="SHGetIconOverlayIndex"/> cannot be used to modify the system image list.
+        /// </para>
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHGetIconOverlayIndexW", ExactSpelling = true)]
+        public static extern int SHGetIconOverlayIndex([In] LPCWSTR pszIconPath, [In] int iIconIndex);
+
+        /// <summary>
+        /// <para>
         /// Retrieves an interface that allows hosted Shell extensions and other components to prevent their host process from closing prematurely.
         /// The host process is typically Windows Explorer or Windows Internet Explorer, but this function can also be used by other applications.
         /// </para>
@@ -4718,6 +5040,108 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Retrieves the current Shell option settings.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetsettings"/>
+        /// </para>
+        /// </summary>
+        /// <param name="psfs">
+        /// The address of a <see cref="SHELLFLAGSTATE"/> structure that receives the Shell option settings.
+        /// </param>
+        /// <param name="dwMask">
+        /// <para>
+        /// A set of flags that determine which members of <paramref name="psfs"/> are being requested.
+        /// This can be one or more of the following values.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_DESKTOPHTML"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fDesktopHTML"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_DONTPRETTYPATH"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fDontPrettyPath"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_DOUBLECLICKINWEBVIEW"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fDoubleClickInWebView"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_HIDEICONS"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fHideIcons"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_MAPNETDRVBUTTON"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fMapNetDrvBtn"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_NOCONFIRMRECYCLE"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fNoConfirmRecycle"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWALLOBJECTS"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowAllObjects"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWATTRIBCOL"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowAttribCol"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// Windows Vista: Not used.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWCOMPCOLOR"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowCompColor"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWEXTENSIONS"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowExtensions"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWINFOTIP"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowInfoTip"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_SHOWSYSFILES"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fShowSysFiles"/> member is being requested.
+        /// </para>
+        /// <para>
+        /// <see cref="SSF_WIN95CLASSIC"/>
+        /// </para>
+        /// <para>
+        /// The <see cref="SHELLFLAGSTATE.fWin95Classic"/> member is being requested.
+        /// </para>
+        /// </param>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHGetSettings", ExactSpelling = true)]
+        public static extern void SHGetSettings([Out] out SHELLFLAGSTATE psfs, [In] DWORD dwMask);
+
+        /// <summary>
+        /// <para>
         /// Retrieves a pointer to the <see cref="ITEMIDLIST"/> structure of a special folder.
         /// </para>
         /// <para>
@@ -4868,6 +5292,222 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Executes a command on a printer object.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shinvokeprintercommandw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="hwnd">
+        /// The handle of the parent window of any windows or dialog boxes that are created during the operation.
+        /// </param>
+        /// <param name="uAction">
+        /// <para>
+        /// The type of printer operation to perform.
+        /// One of the following values:
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_OPEN"/> (0)
+        /// </para>
+        /// <para>
+        /// 0x0.
+        /// Open the printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_PROPERTIES"/> (1)
+        /// </para>
+        /// <para>
+        /// 0x1.
+        /// Display the property pages for the printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter can be <see cref="NULL"/> or can name a specific property sheet to display, either by name or number.
+        /// If the high <see cref="WORD"/> of <paramref name="lpBuf2"/> is nonzero,
+        /// it is assumed that this parameter is a pointer to a buffer that contains the name of the sheet to open.
+        /// Otherwise, <paramref name="lpBuf2"/> is seen as the zero-based index of the property sheet to open.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_NETINSTALL"/> (2)
+        /// </para>
+        /// <para>
+        /// 0x2.
+        /// Install the network printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_NETINSTALLLINK"/> (3)
+        /// </para>
+        /// <para>
+        /// 0x3.
+        /// Create a shortcut to the network printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter specifies the drive and path of the folder in which to create the shortcut.
+        /// The network printer must already have been installed on the local computer.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_TESTPAGE"/> (4)
+        /// </para>
+        /// <para>
+        /// 0x4.
+        /// Print a test page on the printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_OPENNETPRN"/> (5)
+        /// </para>
+        /// <para>
+        /// 0x5.
+        /// Open the network printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_DOCUMENTDEFAULTS"/> (6)
+        /// </para>
+        /// <para>
+        /// 0x6.
+        /// Display the default document properties for the printer specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// <para>
+        /// <see cref="PRINTACTION_SERVERPROPERTIES"/> (7)
+        /// </para>
+        /// <para>
+        /// 0x7.
+        /// Display the properties for the printer server specified by <paramref name="lpBuf1"/>.
+        /// The <paramref name="lpBuf2"/> parameter is ignored.
+        /// </para>
+        /// </param>
+        /// <param name="lpBuf1">
+        /// Pointer to a null-terminated string that contains additional information for the printer command.
+        /// The information contained in this parameter depends upon the value of <paramref name="uAction"/>.
+        /// </param>
+        /// <param name="lpBuf2">
+        /// Pointer to a null-terminated string that contains additional information for the printer command.
+        /// The information contained in this parameter depends upon the value of <paramref name="uAction"/>.
+        /// </param>
+        /// <param name="fModal">
+        /// <see cref="TRUE"/> to specify that <see cref="SHInvokePrinterCommand"/> should not return until the command is completed;
+        /// <see cref="FALSE"/> if the function should return as soon as the command is initialized.
+        /// </param>
+        /// <returns>
+        /// Returns <see cref="TRUE"/> if successful; otherwise, <see cref="FALSE"/>.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// When a printer name is specified by <paramref name="lpBuf1"/>,
+        /// the name can either be the name of a local printer or the server and share name of a network printer.
+        /// When specifying a network printer name, the name must be specified in this format:
+        /// </para>
+        /// <code>
+        /// "\\&lt;server&gt;&lt;shared printer name&gt;"
+        /// </code>
+        /// <para>
+        /// This function is implemented in Shell versions 4.71 and later.
+        /// In order to maintain backward compatibility with previous Shell versions, this function should not be used explicitly.
+        /// Instead, the <see cref="LoadLibrary"/> and <see cref="GetProcAddress"/> functions should be used to obtain the function address.
+        /// </para>
+        /// </remarks>
+        [Obsolete("This function has been deprecated as of Windows Vista. " +
+            "It is recommended that, in its place, you invoke verbs on printers through IContextMenu or ShellExecute.")]
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHInvokePrinterCommandW", ExactSpelling = true)]
+        public static extern BOOL SHInvokePrinterCommand([In] HWND hwnd, [In] UINT uAction, [In] LPCWSTR lpBuf1, [In] LPCWSTR lpBuf2, [In] BOOL fModal);
+
+        /// <summary>
+        /// <para>
+        /// Determines whether a file or folder is available for offline use.
+        /// This function also determines whether the file would be opened from the network, from the local Offline Files cache, or from both locations.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shisfileavailableoffline"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pwszPath">
+        /// A pointer to a string value that specifies the full path to a network file or directory.
+        /// This path does not need to be in UNC form.
+        /// If <paramref name="pwszPath"/> is not a network path, the function returns <see cref="E_INVALIDARG"/>.
+        /// </param>
+        /// <param name="pdwStatus">
+        /// <para>
+        /// A pointer to a variable of type <see cref="DWORD"/> that receives one or more of the following flags if the function succeeds.
+        /// </para>
+        /// <para>
+        /// <see cref="OFFLINE_STATUS_LOCAL"/> (0x01)
+        /// </para>
+        /// <para>
+        /// If the file is open, it is open in the cache.
+        /// </para>
+        /// <para>
+        /// <see cref="OFFLINE_STATUS_REMOTE"/> (0x02)
+        /// </para>
+        /// <para>
+        /// If the file is open, it is open on the server.
+        /// </para>
+        /// <para>
+        /// <see cref="OFFLINE_STATUS_INCOMPLETE"/> (0x04)
+        /// </para>
+        /// <para>
+        /// The local copy is currently incomplete.
+        /// The file cannot be opened in offline mode until it has been synchronized.
+        /// </para>
+        /// </param>
+        /// <returns>
+        /// <para>
+        /// This function can return one of these values.
+        /// </para>
+        /// <para>
+        /// <list type="table">
+        /// <listheader>
+        /// <term>
+        /// Return code
+        /// </term>
+        /// <term>
+        /// Description
+        /// </term>
+        /// </listheader>
+        /// <item>
+        /// <term>
+        /// <see cref="S_OK"/>
+        /// </term>
+        /// <term>
+        /// The file or directory is cached.
+        /// It is available offline unless <see cref="OFFLINE_STATUS_INCOMPLETE"/> is set.
+        /// </term>
+        /// </item>
+        /// <item>
+        /// <term>
+        /// <see cref="E_INVALIDARG"/>
+        /// </term>
+        /// <term>
+        /// The path is invalid or not a network path.
+        /// The file or directory is not cached.
+        /// </term>
+        /// </item>
+        /// <item>
+        /// <term>
+        /// <see cref="E_FAIL"/>
+        /// </term>
+        /// <term>
+        /// The file or directory is not cached.
+        /// </term>
+        /// </item>
+        /// </list>
+        /// </para>
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// If <paramref name="pwszPath"/> is a directory, <see cref="SHIsFileAvailableOffline"/> will not return the <see cref="OFFLINE_STATUS_INCOMPLETE"/> flag.
+        /// </para>
+        /// <para>
+        /// If <see cref="SHIsFileAvailableOffline"/> returns both <see cref="OFFLINE_STATUS_LOCAL"/> and <see cref="OFFLINE_STATUS_REMOTE"/>,
+        /// the file or directory is open in both places.
+        /// This is common when the server is online.
+        /// </para>
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHIsFileAvailableOffline", ExactSpelling = true)]
+        public static extern HRESULT SHIsFileAvailableOffline([In] LPCWSTR pwszPath, [Out] out DWORD pdwStatus);
+
+        /// <summary>
+        /// <para>
         /// Creates an instance of the specified object class from within the context of the Shell's process.
         /// </para>
         /// <para>
@@ -4901,6 +5541,170 @@ namespace Lsj.Util.Win32
         [WindowsVersionRequirement(WindowsVersion.WindowsNT40)]
         [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHLoadInProc", ExactSpelling = true)]
         public static extern HRESULT SHLoadInProc([In] in CLSID rclsid);
+
+        /// <summary>
+        /// <para>
+        /// Signals the Shell that during the next operation requiring overlay information,
+        /// it should load icon overlay identifiers that either failed creation or were not present for creation at startup.
+        /// Identifiers that have already been loaded are not affected.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shloadnonloadediconoverlayidentifiers"/>
+        /// </para>
+        /// </summary>
+        /// <returns>
+        /// Always returns <see cref="S_OK"/>.
+        /// </returns>
+        /// <remarks>
+        /// <para>
+        /// A call to <see cref="SHLoadNonloadedIconOverlayIdentifiers"/> does not result in the immediate loading of a Shell extension,
+        /// nor does it cause an icon overlay handler to be loaded.
+        /// A call to <see cref="SHLoadNonloadedIconOverlayIdentifiers"/> results in a situation
+        /// such that the next code to ask for icon overlay information triggers a comparison of icon overlays
+        /// in the registry to those that are already loaded.
+        /// If an icon overlay is newly registered and the system has not already reached its upper limit of fifteen icon overlays, the new overlay is loaded.
+        /// <see cref="SHLoadNonloadedIconOverlayIdentifiers"/> alone does not load a new icon overlay;
+        /// you also need to trigger an action that uses the overlay, such as a refresh of a Windows Explorer view.
+        /// </para>
+        /// <para>
+        /// For more information, see How to Implement Icon Overlay Handlers.
+        /// </para>
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHLoadNonloadedIconOverlayIdentifiers", ExactSpelling = true)]
+        public static extern HRESULT SHLoadNonloadedIconOverlayIdentifiers();
+
+        /// <summary>
+        /// <para>
+        /// Checks to see if the path exists.
+        /// This includes remounting mapped network drives, prompting for ejectable media to be reinserted, creating the paths,
+        /// prompting for the media to be formatted, and providing the appropriate user interfaces, if necessary.
+        /// Read/write permissions for the medium are not checked.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shpathprepareforwritew"/>
+        /// </para>
+        /// </summary>
+        /// <param name="hwnd">
+        /// A handle to a window that specifies the parent window to be used for any user interface windows that must be created.
+        /// If set to <see cref="NULL"/>, user interface windows are not created.
+        /// </param>
+        /// <param name="punkEnableModless">
+        /// A pointer to an <see cref="IUnknown"/> interface that specifies the <see cref="IOleInPlaceActiveObject"/> object
+        /// that implements the <see cref="IOleInPlaceActiveObject.EnableModeless"/> method.
+        /// </param>
+        /// <param name="pszPath">
+        /// A pointer to a null-terminated string of maximum length <see cref="MAX_PATH"/> that specifies the path to be verified as valid for writing.
+        /// This can be a UNC or file drive path.
+        /// </param>
+        /// <param name="dwFlags">
+        /// <para>
+        /// Flags that determine behavior options.
+        /// This parameter can be a combination of the following values.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_NONE"/>
+        /// </para>
+        /// <para>
+        /// Do not create new directories.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_DEFAULT"/>
+        /// </para>
+        /// <para>
+        /// Default.
+        /// Do not prompt the user if a directory needs to be created.
+        /// This is identical to <see cref="SHPPFW_DIRCREATE"/>.
+        /// Do not pass with <see cref="SHPPFW_ASKDIRCREATE"/>.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_DIRCREATE"/>
+        /// </para>
+        /// <para>
+        /// Create directories without prompting the user.
+        /// Do not pass with <see cref="SHPPFW_ASKDIRCREATE"/>.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_ASKDIRCREATE"/>
+        /// </para>
+        /// <para>
+        /// Prompt the user before creating directories.
+        /// Do not pass with <see cref="SHPPFW_DIRCREATE"/>.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_IGNOREFILENAME"/>
+        /// </para>
+        /// <para>
+        /// Last item in <paramref name="pszPath"/> is a file name, so ignore.
+        /// For example, if <paramref name="pszPath"/>="C:\MyDir\MyFile.doc", only use "C:\MyDir".
+        /// If <paramref name="pszPath"/>="C:\MyFirDir\MySecDir", only use "C:\MyFirDir".
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_NOWRITECHECK"/>
+        /// </para>
+        /// <para>
+        /// Not currently implemented.
+        /// </para>
+        /// <para>
+        /// <see cref="SHPPFW_MEDIACHECKONLY"/>
+        /// </para>
+        /// <para>
+        /// Windows XP or later.
+        /// Suppresses the "not accessible" error message box, which displays when a failure other than a user cancellation occurs,
+        /// and <paramref name="hwnd"/> is not <see cref="NULL"/>.
+        /// </para>
+        /// </param>
+        /// <returns>
+        /// Returns <see cref="S_OK"/> if the path is available, or an error code otherwise.
+        /// Note that a return value of <see cref="S_OK"/> does not mean that the medium is writable;
+        /// it simply means that the path is available.
+        /// </returns>
+        /// <remarks>
+        /// The primary use of this function is for a program to check a path
+        /// before using it and display the necessary user interface to prompt the user.
+        /// For example, if the disk in drive A: were missing, a window that prompts the user to insert the disk would appear.
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHPathPrepareForWriteW", ExactSpelling = true)]
+        public static extern HRESULT SHPathPrepareForWrite([In] HWND hwnd,
+#if NETFRAMEWORK
+            [In] nint punkEnableModless,
+#else
+            [In] P<IUnknown> punkEnableModless,
+#endif
+            [In] LPCWSTR pszPath, [In] DWORD dwFlags);
+
+        /// <summary>
+        /// <para>
+        /// Retrieves the size of the Recycle Bin and the number of items in it, for a specified drive.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-shqueryrecyclebinw"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pszRootPath">
+        /// The address of a null-terminated string of maximum length <see cref="MAX_PATH"/>
+        /// to contain the path of the root drive on which the Recycle Bin is located.
+        /// This parameter can contain the address of a string formatted with the drive, folder, and subfolder names (C:\Windows\System...).
+        /// </param>
+        /// <param name="pSHQueryRBInfo">
+        /// The address of a <see cref="SHQUERYRBINFO"/> structure that receives the Recycle Bin information.
+        /// The <see cref="SHQUERYRBINFO.cbSize"/> member of the structure must be set to the size of the structure before calling this API.
+        /// </param>
+        /// <returns>
+        /// If this function succeeds, it returns <see cref="S_OK"/>.
+        /// Otherwise, it returns an <see cref="HRESULT"/> error code.
+        /// </returns>
+        /// <remarks>
+        /// With Windows 2000, if <see cref="NULL"/> is passed in the <paramref name="pszRootPath"/> parameter,
+        /// the function fails and returns an <see cref="E_INVALIDARG"/> error code.
+        /// In earlier versions of the operating system, you can pass an empty string or <see cref="NULL"/>.
+        /// If <paramref name="pszRootPath"/> contains an empty string or <see cref="NULL"/>,
+        /// information is retrieved for all Recycle Bins on all drives.
+        /// </remarks>
+        [WindowsVersionRequirement(WindowsVersion.Windows2000)]
+        [DllImport("Shell32.dll", CharSet = CharSet.Unicode, EntryPoint = "SHQueryRecycleBinW", ExactSpelling = true)]
+        public static extern HRESULT SHQueryRecycleBin([In] LPCWSTR pszRootPath, [In][Out] ref SHQUERYRBINFO pSHQueryRBInfo);
 
         /// <summary>
         /// <para>

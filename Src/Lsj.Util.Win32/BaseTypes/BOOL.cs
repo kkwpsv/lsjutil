@@ -52,5 +52,11 @@ namespace Lsj.Util.Win32.BaseTypes
         /// </summary>
         /// <param name="val"></param>
         public static implicit operator BOOL(int val) => new BOOL { _value = val };
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="val"></param>
+        public static explicit operator uint(BOOL val) => (uint)val._value;
     }
 }
