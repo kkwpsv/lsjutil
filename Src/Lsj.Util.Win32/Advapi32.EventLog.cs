@@ -1,9 +1,13 @@
 ﻿using Lsj.Util.Win32.Attributes;
 using Lsj.Util.Win32.BaseTypes;
+using Lsj.Util.Win32.Enums;
 using Lsj.Util.Win32.Marshals;
+using Lsj.Util.Win32.Structs;
 using System.Runtime.InteropServices;
 using static Lsj.Util.Win32.Constants;
+using static Lsj.Util.Win32.Enums.EventTypes;
 using static Lsj.Util.Win32.Enums.PrivilegeConstants;
+using static Lsj.Util.Win32.Enums.ReadEventLogFlags;
 using static Lsj.Util.Win32.Enums.SystemErrorCodes;
 using static Lsj.Util.Win32.Kernel32;
 
@@ -80,7 +84,7 @@ namespace Lsj.Util.Win32
         /// </remarks>
         [WindowsVersionRequirement(WindowsVersion.WindowsNT40)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "ClearEventLogW", ExactSpelling = true, SetLastError = true)]
-        public static extern BOOL ClearEventLogW([In] HANDLE hEventLog, [In] LPCWSTR lpBackupFileName);
+        public static extern BOOL ClearEventLog([In] HANDLE hEventLog, [In] LPCWSTR lpBackupFileName);
 
         /// <summary>
         /// <para>
@@ -834,7 +838,7 @@ namespace Lsj.Util.Win32
         /// </item>
         /// <item>
         /// <term>
-        /// <see cref="Other"/>
+        /// Other
         /// </term>
         /// <term>
         /// Use <see cref="FormatMessage"/> to obtain the message string for the returned error.
@@ -873,7 +877,7 @@ namespace Lsj.Util.Win32
         /// </remarks>
         [WindowsVersionRequirement(WindowsVersion.WindowsNT40)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "ReportEventW", ExactSpelling = true, SetLastError = true)]
-        public static extern HANDLE ReportEvent([In] HANDLE hEventLog, [In] WORD wType, [In] WORD wCategory, [In] DWORD dwEventID,
+        public static extern HANDLE ReportEvent([In] HANDLE hEventLog, [In] EventTypes wType, [In] WORD wCategory, [In] DWORD dwEventID,
             [In] PSID lpUserSid, [In] WORD wNumStrings, [In] DWORD dwDataSize, [In] LPCWSTR[]? lpStrings, [In] LPVOID lpRawData);
     }
 }

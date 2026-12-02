@@ -191,6 +191,11 @@ namespace Lsj.Util.Win32
         public const uint DWM_SIT_DISPLAYFRAME = 0x00000001;
 
         /// <summary>
+        /// ELF_LOG_SIGNATURE
+        /// </summary>
+        public const uint ELF_LOG_SIGNATURE = 0x654c664c;
+
+        /// <summary>
         /// ENUM_CURRENT_SETTINGS
         /// </summary>
         public static readonly DWORD ENUM_CURRENT_SETTINGS = (DWORD)(-1);
@@ -199,6 +204,11 @@ namespace Lsj.Util.Win32
         /// ENUM_REGISTRY_SETTINGS
         /// </summary>
         public static readonly DWORD ENUM_REGISTRY_SETTINGS = (DWORD)(-2);
+
+        /// <summary>
+        /// EVENTLOG_FULL_INFO
+        /// </summary>
+        public const uint EVENTLOG_FULL_INFO = 0;
 
         /// <summary>
         /// EXCEPTION_CONTINUE_EXECUTION
@@ -787,6 +797,11 @@ namespace Lsj.Util.Win32
         public const uint MAILSLOT_WAIT_FOREVER = unchecked((uint)-1);
 
         /// <summary>
+        /// MANAGED_APPS_INFOLEVEL_DEFAULT
+        /// </summary>
+        public const uint MANAGED_APPS_INFOLEVEL_DEFAULT = 0x10000;
+
+        /// <summary>
         /// MAX_COMPUTERNAME_LENGTH
         /// </summary>
         public const int MAX_COMPUTERNAME_LENGTH = 15;
@@ -940,6 +955,16 @@ namespace Lsj.Util.Win32
         /// PROCESS_NAME_NATIVE
         /// </summary>
         public const uint PROCESS_NAME_NATIVE = 0x00000001;
+
+        /// <summary>
+        /// SECURITY_DESCRIPTOR_REVISION
+        /// </summary>
+        public const uint SECURITY_DESCRIPTOR_REVISION = 1;
+
+        /// <summary>
+        /// SERVICE_RUNS_IN_SYSTEM_PROCESS
+        /// </summary>
+        public const uint SERVICE_RUNS_IN_SYSTEM_PROCESS = 1;
 
         /// <summary>
         /// <para>

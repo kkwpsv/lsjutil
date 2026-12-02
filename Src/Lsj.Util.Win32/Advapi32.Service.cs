@@ -9,12 +9,21 @@ using System.Runtime.InteropServices;
 using static Lsj.Util.Win32.BaseTypes.ACCESS_MASK;
 using static Lsj.Util.Win32.BaseTypes.BOOL;
 using static Lsj.Util.Win32.Constants;
+using static Lsj.Util.Win32.Enums.DeviceBroadcastTypes;
 using static Lsj.Util.Win32.Enums.LogonTypes;
 using static Lsj.Util.Win32.Enums.PowerManagementEvents;
 using static Lsj.Util.Win32.Enums.PrivilegeConstants;
 using static Lsj.Util.Win32.Enums.SC_ENUM_TYPE;
+using static Lsj.Util.Win32.Enums.SC_STATUS_TYPE;
 using static Lsj.Util.Win32.Enums.SECURITY_INFORMATION;
+using static Lsj.Util.Win32.Enums.ServiceAccessRights;
+using static Lsj.Util.Win32.Enums.ServiceConfigInfoLevels;
+using static Lsj.Util.Win32.Enums.ServiceControlCodes;
+using static Lsj.Util.Win32.Enums.ServiceControlManagerAccessRights;
+using static Lsj.Util.Win32.Enums.ServiceStates;
+using static Lsj.Util.Win32.Enums.ServiceTypes;
 using static Lsj.Util.Win32.Enums.StandardAccessRights;
+using static Lsj.Util.Win32.Enums.SV_TYPE;
 using static Lsj.Util.Win32.Enums.SystemErrorCodes;
 using static Lsj.Util.Win32.Enums.WindowMessages;
 using static Lsj.Util.Win32.Kernel32;
@@ -97,7 +106,7 @@ namespace Lsj.Util.Win32
         /// This notification is received when the running applications are shutting down, which occurs before services are shut down.
         /// </para>
         /// </remarks>
-        public delegate void LphandlerFunction([In] DWORD dwControl);
+        public delegate void LphandlerFunction([In] ServiceControlCodes dwControl);
 
         /// <summary>
         /// <para>
@@ -486,9 +495,6 @@ namespace Lsj.Util.Win32
         /// </list>
         /// </para>
         /// <para>
-        ///  
-        /// </para>
-        /// <para>
         /// This parameter can also be a user-defined control code, as described in the following table.
         /// </para>
         /// <para>
@@ -733,7 +739,7 @@ namespace Lsj.Util.Win32
         /// This notification is received when the running applications are shutting down, which occurs before services are shut down.
         /// </para>
         /// </remarks>
-        public delegate DWORD LphandlerFunctionEx([In] DWORD dwControl, [In] DWORD dwEventType, [In] LPVOID lpEventData, [In] LPVOID lpContext);
+        public delegate DWORD LphandlerFunctionEx([In] ServiceControlCodes dwControl, [In] DWORD dwEventType, [In] LPVOID lpEventData, [In] LPVOID lpContext);
 
         /// <summary>
         /// <para>
@@ -1571,7 +1577,7 @@ namespace Lsj.Util.Win32
         /// </remarks>
         [WindowsVersionRequirement(WindowsVersion.Windows2000)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "ChangeServiceConfig2W", ExactSpelling = true, SetLastError = true)]
-        public static extern BOOL ChangeServiceConfig2([In] SC_HANDLE hService, [In] DWORD dwInfoLevel, [In] LPVOID lpInfo);
+        public static extern BOOL ChangeServiceConfig2([In] SC_HANDLE hService, [In] ServiceConfigInfoLevels dwInfoLevel, [In] LPVOID lpInfo);
 
         /// <summary>
         /// <para>
@@ -4895,7 +4901,7 @@ namespace Lsj.Util.Win32
         /// <see cref="ERROR_ACCESS_DENIED"/>
         /// </term>
         /// <term>
-        /// The handle does not have the SERVICE_QUERY_STATUS access right.
+        /// The handle does not have the <see cref="SERVICE_QUERY_STATUS"/> access right.
         /// </term>
         /// </item>
         /// <item>
@@ -4912,7 +4918,7 @@ namespace Lsj.Util.Win32
         /// <see cref="ERROR_INVALID_PARAMETER"/>
         /// </term>
         /// <term>
-        /// The <see cref="SERVICE_STATUS_PROCESS.cbSize"/> member of <see cref="SERVICE_STATUS_PROCESS"/> is not valid.
+        /// The <paramref name="cbBufSize"/> member of <see cref="SERVICE_STATUS_PROCESS"/> is not valid.
         /// </term>
         /// </item>
         /// <item>
@@ -4950,7 +4956,7 @@ namespace Lsj.Util.Win32
         /// </remarks>
         [WindowsVersionRequirement(WindowsVersion.Windows2000)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "QueryServiceStatusEx", ExactSpelling = true, SetLastError = true)]
-        public static extern BOOL QueryServiceStatusEx([In] SC_HANDLE hService, DWORD InfoLevel, [In] nint lpBuffer,
+        public static extern BOOL QueryServiceStatusEx([In] SC_HANDLE hService, SC_STATUS_TYPE InfoLevel, [In] nint lpBuffer,
             [In] DWORD cbBufSize, [Out] out DWORD pcbBytesNeeded);
 
         /// <summary>
@@ -5230,7 +5236,7 @@ namespace Lsj.Util.Win32
         /// The following are these bit flags.
         /// </para>
         /// <para>
-        /// <see cref="SV_TYPE_SV_TYPE_SQLSERVER"/> (0x00000004)
+        /// <see cref="SV_TYPE_SQLSERVER"/> (0x00000004)
         /// </para>
         /// <para>
         /// <see cref="SV_TYPE_NOVELL"/> (0x00000080)
@@ -5296,7 +5302,7 @@ namespace Lsj.Util.Win32
         /// </returns>
         [WindowsVersionRequirement(WindowsVersion.WindowsNT40)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "SetServiceBits", ExactSpelling = true, SetLastError = true)]
-        public static extern BOOL SetServiceBits([In] SERVICE_STATUS_HANDLE hServiceStatus, [In] DWORD dwServiceBits,
+        public static extern BOOL SetServiceBits([In] SERVICE_STATUS_HANDLE hServiceStatus, [In] SV_TYPE dwServiceBits,
             [In] BOOL bSetBitsOn, [In] BOOL bUpdateImmediately);
 
         /// <summary>
@@ -5707,7 +5713,7 @@ namespace Lsj.Util.Win32
         /// The service control manager uses this connection to send control and service start requests
         /// to the main thread of the service process.
         /// The main thread acts as a dispatcher by invoking the appropriate <c>HandlerEx</c> function to handle control requests,
-        /// or by creating a new thread to execute the appropriate <see cref="ServiceMain"/> function when a new service is started.
+        /// or by creating a new thread to execute the appropriate <c>ServiceMain</c> function when a new service is started.
         /// </para>
         /// <para>
         /// The <paramref name="lpServiceStartTable"/> parameter contains an entry for each service that can run in the calling process.

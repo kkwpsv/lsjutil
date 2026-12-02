@@ -1,6 +1,11 @@
 ﻿using Lsj.Util.Win32.BaseTypes;
+using Lsj.Util.Win32.Enums;
 using System.Runtime.InteropServices;
 using static Lsj.Util.Win32.Advapi32;
+using static Lsj.Util.Win32.Enums.ServiceControlCodes;
+using static Lsj.Util.Win32.Enums.ServiceControlCodesAccepted;
+using static Lsj.Util.Win32.Enums.ServiceStates;
+using static Lsj.Util.Win32.Enums.ServiceTypes;
 using static Lsj.Util.Win32.Enums.SystemErrorCodes;
 using static Lsj.Util.Win32.User32;
 
@@ -150,7 +155,7 @@ namespace Lsj.Util.Win32.Structs
         /// </list>
         /// </para>
         /// </summary>
-        public DWORD dwServiceType;
+        public ServiceTypes dwServiceType;
 
         /// <summary>
         /// <para>
@@ -261,7 +266,7 @@ namespace Lsj.Util.Win32.Structs
         /// </list>
         /// </para>
         /// </summary>
-        public DWORD dwCurrentState;
+        public ServiceStates dwCurrentState;
 
         /// <summary>
         /// <para>
@@ -527,7 +532,7 @@ namespace Lsj.Util.Win32.Structs
         /// </list>
         /// </para>
         /// </summary>
-        public DWORD dwControlsAccepted;
+        public ServiceControlCodesAccepted dwControlsAccepted;
 
         /// <summary>
         /// The error code the service uses to report an error that occurs when it is starting or stopping.

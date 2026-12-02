@@ -17,6 +17,7 @@ using static Lsj.Util.Win32.Enums.RegistryKeyDispositions;
 using static Lsj.Util.Win32.Enums.RegistryOptions;
 using static Lsj.Util.Win32.Enums.RegistryRoutineFlags;
 using static Lsj.Util.Win32.Enums.RegistryValueTypes;
+using static Lsj.Util.Win32.Enums.RegNotifyChangeKeyValueFilters;
 using static Lsj.Util.Win32.Enums.RegRestoreKeyFlags;
 using static Lsj.Util.Win32.Enums.RegSaveKeyExFlags;
 using static Lsj.Util.Win32.Enums.StandardAccessRights;
@@ -2637,7 +2638,7 @@ namespace Lsj.Util.Win32
         /// </remarks>
         [WindowsVersionRequirement(WindowsVersion.WindowsNT40)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "RegNotifyChangeKeyValue", ExactSpelling = true)]
-        public static extern LSTATUS RegNotifyChangeKeyValue([In] HKEY hKey, [In] BOOL bWatchSubtree, [In] DWORD dwNotifyFilter,
+        public static extern LSTATUS RegNotifyChangeKeyValue([In] HKEY hKey, [In] BOOL bWatchSubtree, [In] RegNotifyChangeKeyValueFilters dwNotifyFilter,
             [In] HANDLE hEvent, [In] BOOL fAsynchronous);
 
         /// <summary>
@@ -3148,11 +3149,11 @@ namespace Lsj.Util.Win32
         /// </para>
         /// <para>
         /// For example, consider an installation program that installs an ActiveX control as part of an application installation.
-        /// The installation program needs to call the control's <see cref="DllRegisterServer"/> entry point
+        /// The installation program needs to call the control's <c>DllRegisterServer</c> entry point
         /// to enable the control to register itself.
         /// Before this call, the installation program can call <see cref="RegOverridePredefKey"/>
         /// to remap <see cref="HKEY_CLASSES_ROOT"/> to a temporary key such as <c>HKEY_CURRENT_USER\TemporaryInstall\DllRegistration</c>.
-        /// It then calls <see cref="DllRegisterServer"/>, which causes the ActiveX control to write its registry entries to the temporary key.
+        /// It then calls <c>DllRegisterServer</c>, which causes the ActiveX control to write its registry entries to the temporary key.
         /// The installation program then calls <see cref="RegOverridePredefKey"/> again
         /// to restore the original mapping of <see cref="HKEY_CLASSES_ROOT"/>.
         /// The installation program can modify the keys written to the temporary key, if necessary,

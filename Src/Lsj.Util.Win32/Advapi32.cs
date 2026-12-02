@@ -3,12 +3,12 @@ using Lsj.Util.Win32.BaseTypes;
 using Lsj.Util.Win32.Enums;
 using Lsj.Util.Win32.Marshals;
 using Lsj.Util.Win32.Structs;
-using System;
 using System.Runtime.InteropServices;
 using static Lsj.Util.Win32.BaseTypes.BOOL;
 using static Lsj.Util.Win32.BaseTypes.HKEY;
 using static Lsj.Util.Win32.Constants;
 using static Lsj.Util.Win32.Enums.FileAccessRights;
+using static Lsj.Util.Win32.Enums.IsTextUnicodeResults;
 using static Lsj.Util.Win32.Enums.Logon32Providers;
 using static Lsj.Util.Win32.Enums.LogonTypes;
 using static Lsj.Util.Win32.Enums.PrivilegeConstants;
@@ -572,7 +572,8 @@ namespace Lsj.Util.Win32
         /// </item>
         /// <item>
         /// <description>
-        /// A process (or another process in the caller's logon session) created the token using explicit credentials through <see cref="LogonUser"/> or <see cref="LsaLogonUser"/> function.
+        /// A process (or another process in the caller's logon session) created the token using explicit credentials
+        /// through <see cref="LogonUser"/> or <see cref="LsaLogonUser"/> function.
         /// </description>
         /// </item>
         /// <item>

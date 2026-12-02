@@ -2014,6 +2014,26 @@ namespace Lsj.Util.Win32
 
         /// <summary>
         /// <para>
+        /// Specifies that the callback should run on a persistent thread.
+        /// </para>
+        /// <para>
+        /// From: <see href="https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-setthreadpoolcallbackpersistent"/>
+        /// </para>
+        /// </summary>
+        /// <param name="pcbe">
+        /// A <see cref="TP_CALLBACK_ENVIRON"/> structure that defines the callback environment.
+        /// The <see cref="InitializeThreadpoolEnvironment"/> function returns this structure.
+        /// </param>
+        /// <remarks>
+        /// This function is implemented as an inline function.
+        /// </remarks>
+        public static void SetThreadpoolCallbackPersistent([In][Out] ref TP_CALLBACK_ENVIRON pcbe)
+        {
+            pcbe.u.s.Persistent = 1;
+        }
+
+        /// <summary>
+        /// <para>
         /// Sets the thread pool to be used when generating callbacks.
         /// </para>
         /// <para>

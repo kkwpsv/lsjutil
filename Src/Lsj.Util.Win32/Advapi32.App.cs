@@ -1,9 +1,12 @@
 ﻿using Lsj.Util.Win32.Attributes;
 using Lsj.Util.Win32.BaseTypes;
+using Lsj.Util.Win32.Enums;
 using Lsj.Util.Win32.Marshals;
 using Lsj.Util.Win32.Structs;
 using System.Runtime.InteropServices;
 using static Lsj.Util.Win32.BaseTypes.BOOL;
+using static Lsj.Util.Win32.Constants;
+using static Lsj.Util.Win32.Enums.GetManagedApplicationsFlags;
 using static Lsj.Util.Win32.Enums.SystemErrorCodes;
 using static Lsj.Util.Win32.Kernel32;
 using static Lsj.Util.Win32.UnsafePInvokeExtensions;
@@ -101,7 +104,7 @@ namespace Lsj.Util.Win32
         /// </returns>
         [WindowsVersionRequirement(WindowsVersion.Windows2000)]
         [DllImport("Advapi32.dll", CharSet = CharSet.Unicode, EntryPoint = "GetManagedApplications", ExactSpelling = true)]
-        public static extern DWORD GetManagedApplications([In] in GUID pCategory, [In] DWORD dwQueryFlags, [In] DWORD dwInfoLevel,
+        public static extern DWORD GetManagedApplications([In] in GUID pCategory, [In] GetManagedApplicationsFlags dwQueryFlags, [In] DWORD dwInfoLevel,
             [Out] out DWORD pdwApps, [Out] out P<MANAGEDAPPLICATION> prgManagedApps);
 
         /// <summary>
